@@ -8,7 +8,7 @@ Submit/retry keeps48px height and constant width during saving. The existing ref
 
 ## Actual evidence and verification
 
-[Actual screenshots and metadata](evidence/36) contain14baselinePNGs (seven states at390x844 and1440x900 on #35 shell0d10c31, with form source hash matching mainc69fa31), then28afterPNGs covering every state in normal/reduced mode. States: untouched, focused, selected, validation, saving, server failure and saved. Two full-page integrated captures, production asset inventory, browser timing/CLS data and local Playwright trace supplement the crops. All API responses/delays/failures are intercepted local fixtures; they cannot establish persistence or deployed acceptance.
+[Actual screenshots and metadata](evidence/36) contain14baselinePNGs (seven states at390x844 and1440x900 on #35 shell0d10c31, with form source hash matching mainc69fa31), then28afterPNGs covering every state in normal/reduced mode. States: untouched, focused, selected, validation, saving, server failure and saved. Two full-page integrated captures, production asset inventory and browser timing/CLS data supplement the crops. All API responses/delays/failures are intercepted local fixtures; they cannot establish persistence or deployed acceptance.
 
 TDD: new unit tests failed for missing pointer preview and explicit retry, then passed. Browser checks exposed SVG click interception and reduced-motion CSS specificity leaving scale1.04 active; both were fixed and rerun. Integration with #35 exposed first-input416px; reducing the scoped form-note margin24to12 restored392px at390width. The original compact-shell assertions remain.
 
