@@ -205,7 +205,10 @@ it("requires a rating even when the optional comment is empty", async () => {
   fireEvent.click(screen.getByRole("button", { name: /Send feedback/ }));
   expect(await screen.findByText("rating must be a number")).toBeTruthy();
   const firstStar = screen.getByRole("radio", { name: "1 star" });
-  expect(firstStar.getAttribute("aria-invalid")).toBe("true");
+  expect(screen.getByRole("group", { name: "Rating" }).getAttribute("aria-invalid")).toBe("true");
+  for (const radio of screen.getAllByRole("radio")) {
+    expect(radio.getAttribute("aria-invalid")).toBeNull();
+  }
   expect(firstStar.getAttribute("aria-describedby")).toContain("rating-error");
   await waitFor(() => expect(document.activeElement).toBe(firstStar));
   expect(screen.queryByText("comment is required")).toBeNull();
