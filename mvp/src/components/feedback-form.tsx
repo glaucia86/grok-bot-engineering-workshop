@@ -121,7 +121,6 @@ export function FeedbackForm({ onSaved, resultsHref = "#results", initialRating 
                   checked={values.rating === String(rating)}
                   required
                   aria-label={rating === 1 ? t("1 star", "1 estrela") : t(`${number(rating)} stars`, `${number(rating)} estrelas`)}
-                  aria-invalid={!!errors.rating}
                   aria-describedby={ratingDescription}
                   onChange={(event) => update("rating", event.target.value)}
                 />
