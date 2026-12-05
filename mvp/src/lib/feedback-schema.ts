@@ -9,7 +9,6 @@ const requiredText = (field: string) =>
 export const feedbackSchema = z.object({
   talkId: requiredText("talkId"),
   author: requiredText("author"),
-  // Keep optional comments compatible with the existing NOT NULL text column.
   comment: z
     .string({ error: "comment must be text" })
     .trim()

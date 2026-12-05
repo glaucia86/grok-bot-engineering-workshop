@@ -8,8 +8,6 @@ type InsightRow = Pick<typeof feedback.$inferSelect, "talkId" | "rating" | "comm
 
 async function selectTalkRows(name: string): Promise<InsightRow[]> {
   const db = getDb();
-  // Match labels with the same JavaScript Unicode casing as summarize(). SQL
-  // lower() can disagree (for example, İ), so read labels without other talks' comments.
   const labels = await db.selectDistinct({ talkId: feedback.talkId }).from(feedback);
   const key = talkKey(name);
   let matchingIds = labels.filter(({ talkId }) => talkKey(talkId) === key).map(({ talkId }) => talkId);
@@ -18,8 +16,6 @@ async function selectTalkRows(name: string): Promise<InsightRow[]> {
   const talkLabels = db.$with("talk_labels").as(
     db.selectDistinct({ talkId: feedback.talkId }).from(feedback),
   );
-  // Labels and payload share one SQL snapshot. If a new spelling appeared since
-  // discovery, retry with that spelling too; never combine different snapshots.
   for (let attempt = 0; attempt < 3; attempt++) {
     const snapshot = await db.with(talkLabels).select({
       label: talkLabels.talkId,
@@ -41,8 +37,6 @@ async function selectTalkRows(name: string): Promise<InsightRow[]> {
     }
     matchingIds = currentIds;
   }
-  // Like database failures, sustained concurrent changes propagate as a server
-  // error rather than returning partial statistics or loading unrelated comments.
   throw new Error("Talk feedback changed during lookup; retry the request");
 }
 
