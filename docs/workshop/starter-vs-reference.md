@@ -63,10 +63,10 @@ npm run compare:checkpoint
 ```
 
 See the [MVP README](../../mvp/README.md) and [preview QA instructions](../../mvp/PREVIEW_QA.md).
-Current drafts: the #17 [guide](../speaker/guia-glaucia.md) and the #20
-[slides](../speaker/slides/index.html) (both still under review in their issues).
+The #17 [guide](../speaker/guia-glaucia.md) and the #20
+[slides](../speaker/slides/index.html) are on main; both issues are closed.
 
 ## Nota em português
 
 A lacuna do starter é o exercício, não um resultado verde de aceitação completa.
-A aceitação remota/preview continua bloqueada até a issue #16.
+A aceitação remota/preview permanece BLOCKED: a issue #16 está fechada, mas a evidência de execução remota isolada ainda estava pendente no encerramento.
