@@ -8,8 +8,6 @@
     const template = document.getElementById(`mascot-${name}`);
     if (!template) return; // Keep the human avatar and any unknown assets intact.
     const svg = template.content.firstElementChild.cloneNode(true);
-    // SVG styles are document-global. Isolate every mask, selector and keyframe,
-    // including repeated appearances of the same character on different slides.
     const original = `mascot-${svg.dataset.mascot}-`;
     const prefix = `instance-${++instance}-${svg.dataset.mascot}-`;
     svg.querySelectorAll('*').forEach(element => {
@@ -46,7 +44,6 @@
       const eye = svg.querySelectorAll('.mascot-eye')[1];
       wink = document.createElementNS(svg.namespaceURI, 'g');
       wink.setAttribute('class', 'mascot-wink');
-      // A separate wrapper preserves the supplied path and native eye matrix.
       const matrix = eye.getAttribute('transform').slice(7, -1).split(',').map(Number);
       winkCenter = [matrix[4], matrix[5]];
       eye.replaceWith(wink); wink.append(eye);
@@ -85,8 +82,6 @@
     if (!allowed()) return;
     active.forEach(bot => {
       bot.svg.dataset.motion = 'active';
-      // Only entering a slide starts a cue. Resuming a tab, overview, print or
-      // motion preference never replays a gesture that was already cancelled.
       if (entered && (bot.dots || bot.wink)) {
         bot.cueStart = performance.now();
         bot.svg.dataset.cue = bot.svg.dataset.mascotCue;
@@ -153,8 +148,6 @@
   window.addEventListener('blur', neutral);
   document.addEventListener('visibilitychange', sync);
   media.addEventListener('change', sync);
-  // Initial hash navigation can emit slidechanged immediately before ready.
-  // Do not cancel the cue that this first slidechanged has already started.
   Reveal.on('ready', () => { if (currentSlide !== Reveal.getCurrentSlide()) sync(); });
   ['slidechanged', 'overviewshown', 'overviewhidden', 'paused', 'resumed'].forEach(event => Reveal.on(event, sync));
   window.addEventListener('beforeprint', () => { printing = true; sync(); });
